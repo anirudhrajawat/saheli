@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D6285F">
+<meta name="description" content="Saheli is a free women's safety guide in English and Hindi: helplines, legal rights, safety steps, nearby help and a packing checklist, with voice for every line.">
+<title>Saheli</title>
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+/* Layout: a small app. Five screens (Home, Rights, Safety, Nearby, Carry), each with its own colour banner. Bottom tab bar on phones, top pills on desktop. Bright and light by choice. */
+:root{
+  --bg:#FFF7EE; --surface:#FFFFFF; --ink:#2A1B3D; --muted:#625374; --line:#EBDFF1;
+  --rose:#D6285F; --rose-s:#FFE3EC;
+  --violet:#6C3CE0; --violet-s:#EBE3FF;
+  --teal:#0B7F6D; --teal-s:#D6F4EC;
+  --orange:#FF9F2E; --orange-s:#FFEBD2; --orange-d:#A94F00;
+  --blue:#2F6BFF; --blue-s:#DEE8FF;
+  --yellow:#FFC93C; --yellow-s:#FFF3C7;
+  --display:'Baloo 2','Noto Sans Devanagari',system-ui,sans-serif;
+  --body:'Nunito','Noto Sans Devanagari',system-ui,sans-serif;
+  --tab:calc(70px + env(safe-area-inset-bottom,0px));
+}
+.c-rose{--c:var(--rose);--on:#fff;--cs:var(--rose-s);--ct:var(--rose)}
+.c-violet{--c:var(--violet);--on:#fff;--cs:var(--violet-s);--ct:var(--violet)}
+.c-teal{--c:var(--teal);--on:#fff;--cs:var(--teal-s);--ct:var(--teal)}
+.c-blue{--c:var(--blue);--on:#fff;--cs:var(--blue-s);--ct:var(--blue)}
+.c-orange{--c:var(--orange);--on:var(--ink);--cs:var(--orange-s);--ct:var(--orange-d)}
+.c-yellow{--c:var(--yellow);--on:var(--ink);--cs:var(--yellow-s);--ct:var(--orange-d)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--display);white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo{width:34px;height:34px;border-radius:11px;background:conic-gradient(from 200deg,var(--rose),var(--orange),var(--yellow),var(--teal),var(--violet),var(--rose));display:grid;place-items:center}
+.logo i{width:14px;height:14px;border-radius:50%;background:#fff}
+.pills{display:flex;gap:6px;margin-left:auto}
+.pills a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--muted);font:700 .95rem var(--body);padding:8px 14px;border-radius:99px}
+.pills a:hover{background:var(--cs)}
+.pills a[aria-current="page"]{background:var(--c);color:var(--on)}
+.lang{display:flex;background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.lang button{font:800 .85rem var(--body);border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* bottom tab bar (phones) */
+.dock{display:none}
+@media (max-width:820px){
+  .pills{display:none}
+  .top .wrap{justify-content:space-between}
+  body{padding-bottom:var(--tab)}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:2px solid var(--line);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));gap:4px}
+  .dock a{flex:1;min-width:0;display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--muted);font:700 .7rem/1.2 var(--body);padding:7px 2px;border-radius:14px;text-align:center}
+  .dock a[aria-current="page"]{background:var(--c);color:var(--on)}
+}
+
+/* screens */
+.screen{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.banner{position:relative;background:var(--c);color:var(--on);padding-block:44px 54px;overflow:hidden;border-radius:0 0 40px 40px}
+.banner::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;top:-90px}
+.banner::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);left:-50px;bottom:-80px}
+.banner .wrap{position:relative;z-index:1;display:grid;gap:12px}
+.eb{font:800 .8rem var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.banner p.lede{font-size:1.15rem;max-width:54ch;opacity:.95}
+.body{padding-block:30px 50px}
+.sh{font:800 1.5rem var(--display);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:18px;max-width:60ch}
+.btn{font:800 1rem var(--body);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.sm{padding:8px 16px;min-height:42px;font-size:.92rem;border-radius:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:.9rem;color:var(--muted);margin-top:16px}
+
+/* home */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.sos{background:var(--surface);color:var(--ink);border-radius:26px;padding:24px;display:grid;gap:10px;box-shadow:0 14px 0 rgba(42,27,61,.18)}
+.live{display:flex;gap:10px;align-items:center;font:800 1rem var(--body);color:var(--rose)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--rose);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(214,40,95,0)}0%{box-shadow:0 0 0 0 rgba(214,40,95,.5)}}
+.bignum{font:800 clamp(4.4rem,14vw,7rem)/1 var(--display);color:var(--rose)}
+.sos p{color:var(--muted)}
+.sos .btn.rose{background:var(--rose);border-color:var(--rose)}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tile{display:grid;gap:8px;align-content:space-between;min-height:150px;background:var(--c);color:var(--on);border-radius:24px;padding:20px;text-decoration:none;min-width:0;transition:transform .18s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile h3{font-size:1.4rem}
+.tile p{font-size:.95rem;opacity:.92}
+.tile .go{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;justify-self:end}
+.hl-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.hl{background:var(--cs);border-radius:22px;padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.hl .n{font:800 2.6rem/1 var(--display);color:var(--ct)}
+.hl p{font-size:.95rem;color:var(--muted)}
+.hl .row{margin-top:6px}
+
+/* rights */
+.acc{display:grid;gap:12px;max-width:840px}
+details{background:var(--surface);border:2px solid var(--line);border-radius:18px;transition:border-color .2s}
+details[open]{border-color:var(--c)}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:14px 16px;font:700 1.1rem var(--display)}
+summary::-webkit-details-marker{display:none}
+summary .i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--c);color:var(--on);display:grid;place-items:center;font:800 1rem var(--display)}
+summary::after{content:"+";margin-left:auto;font:700 1.6rem var(--body);color:var(--ct)}
+details[open] summary::after{content:"\2212"}
+details .b{padding:0 18px 18px 66px;color:var(--muted)}
+
+/* safety */
+.seg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.seg button{font:800 1rem var(--body);padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:18px 18px 18px 70px;position:relative;min-width:0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:14px;background:var(--c);color:var(--on);display:grid;place-items:center;font:800 1.2rem var(--display)}
+.steps li.last{background:var(--cs);border-color:var(--c)}
+.callout{margin-top:18px;background:var(--yellow-s);border:2px solid var(--yellow);border-radius:18px;padding:14px 18px}
+
+/* nearby */
+.ntiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.ntile{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--c);color:var(--on);border-radius:22px;padding:22px;text-decoration:none;font:700 1.2rem/1.25 var(--display);min-width:0;min-height:96px;transition:transform .18s}
+.ntile:hover{transform:translateY(-4px) rotate(.6deg)}
+.ntile .go{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center}
+.tip{margin-top:18px;background:var(--teal-s);border:2px solid var(--teal);border-radius:18px;padding:14px 18px}
+
+/* carry */
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:22px;font:800 1rem var(--body)}
+.meter{flex:1;height:12px;border-radius:99px;background:var(--blue-s);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:99px;transition:width .3s}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.two h3{color:var(--ct);margin-bottom:10px}
+.pack{display:grid;gap:10px}
+.pack label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:13px 16px;cursor:pointer;min-width:0}
+.pack label:has(input:checked){border-color:var(--c);background:var(--cs)}
+.pack input{width:22px;height:22px;margin-top:3px;accent-color:var(--c);flex:none}
+.pack small{display:block;color:var(--muted);font-size:.86rem}
+
+/* listen buttons */
+.say{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--cs,#EBE3FF);color:var(--ct,#6C3CE0);cursor:pointer;margin-left:8px;vertical-align:middle;flex:none;padding:0}
+.say svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.say .st{display:none}
+.say.playing{background:var(--ink);color:#fff}
+.say.playing .st{display:block}
+.say.playing .pl{display:none}
+.tile .say,.ntile .say{background:rgba(255,255,255,.32);color:inherit}
+.tile .say.playing,.ntile .say.playing{background:var(--ink);color:#fff}
+.live .say{margin-left:auto}
+.pack .say{margin-left:auto}
+.sayitem.speaking{outline:3px solid var(--yellow);outline-offset:4px;border-radius:14px}
+.sayall{margin-top:6px;justify-self:start;background:rgba(255,255,255,.28);color:inherit;border:2px solid rgba(255,255,255,.65);font:800 .95rem var(--body);padding:9px 18px;border-radius:99px;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.sayall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sayall .st{display:none}
+.sayall.playing{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sayall.playing .st{display:block}
+.sayall.playing .pl{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + 14px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;max-width:min(92vw,460px);z-index:80;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* tiles with a listen button */
+.tile{position:relative;padding-bottom:66px}
+.tile .tl{color:inherit;text-decoration:none;display:grid;gap:8px}
+.tile .tl::after{content:"";position:absolute;inset:0;border-radius:24px}
+.tile .go{position:absolute;right:18px;bottom:18px;pointer-events:none}
+.tile .say{position:absolute;right:64px;bottom:18px;margin:0;z-index:2}
+.ntile .nl{flex:1;min-width:0;color:inherit;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:12px;align-self:stretch}
+footer{padding-block:6px 40px;color:var(--muted);font-size:.9rem}
+footer p+p{margin-top:6px}
+
+@media (max-width:820px){
+  .home-grid{grid-template-columns:minmax(0,1fr)}
+  details .b{padding-left:18px}
+  .banner{border-radius:0 0 30px 30px;padding-block:32px 42px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen{animation:none}.dot{animation:none}.tile,.ntile,.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><span class="logo" aria-hidden="true"><i></i></span>Saheli · सहेली</a>
+  <nav class="pills" id="navTop" aria-label="Main"></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="bEn" aria-pressed="true">EN</button><button type="button" id="bHi" aria-pressed="false">हिंदी</button>
+  </div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="screen" id="v-home">
+  <div class="banner c-rose"><div class="wrap home-grid">
+    <div class="sayitem nobtn" style="display:grid;gap:12px">
+      <p class="eb" data-k="heroEy"></p>
+      <h1 data-k="heroH"></h1>
+      <p class="lede" data-k="heroP"></p>
+    </div>
+    <div class="sos sayitem">
+      <div class="live" data-sayhere><i class="dot"></i><span data-k="sosQ"></span></div>
+      <div class="bignum" id="n112">112</div>
+      <p data-k="sosP"></p>
+      <div class="row"><a class="btn rose" href="tel:112" data-k="call"></a><button type="button" class="btn alt" data-copy="112" data-target="n112"></button></div>
+    </div>
+  </div></div>
+  <div class="body"><div class="wrap">
+    <h2 class="sh" data-k="explore"></h2>
+    <div class="tiles" id="homeTiles" style="margin-bottom:38px"></div>
+    <h2 class="sh" data-k="helpH"></h2>
+    <p class="sub sayitem" data-k="helpP"></p>
+    <div class="hl-grid" id="helplines"></div>
+    <p class="note sayitem" data-k="helpNote"></p>
+  </div></div>
+</div>
+
+<!-- RIGHTS -->
+<div class="screen" id="v-rights" hidden>
+  <div class="banner c-violet"><div class="wrap sayitem nobtn"><p class="eb" data-k="eRights"></p><h1 data-k="rightsH"></h1><p class="lede" data-k="rightsP"></p></div></div>
+  <div class="body"><div class="wrap"><div class="acc" id="acc"></div></div></div>
+</div>
+
+<!-- SAFETY -->
+<div class="screen" id="v-safe" hidden>
+  <div class="banner c-teal"><div class="wrap sayitem nobtn"><p class="eb" data-k="eSafe"></p><h1 data-k="safeH"></h1><p class="lede" data-k="safeP"></p></div></div>
+  <div class="body"><div class="wrap" id="safeWrap">
+    <div class="seg" id="tabs" role="group"></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="callout sayitem" id="callout"></div>
+  </div></div>
+</div>
+
+<!-- NEARBY -->
+<div class="screen" id="v-nearby" hidden>
+  <div class="banner c-orange"><div class="wrap sayitem nobtn"><p class="eb" data-k="eNear"></p><h1 data-k="nearH"></h1><p class="lede" data-k="nearP"></p></div></div>
+  <div class="body"><div class="wrap"><div class="ntiles" id="tiles"></div><div class="tip sayitem" data-k="nearTip"></div></div></div>
+</div>
+
+<!-- CARRY -->
+<div class="screen" id="v-carry" hidden>
+  <div class="banner c-blue"><div class="wrap sayitem nobtn"><p class="eb" data-k="eCarry"></p><h1 data-k="carryH"></h1><p class="lede" data-k="carryP"></p></div></div>
+  <div class="body"><div class="wrap">
+    <div class="prog"><span id="progTxt"></span><div class="meter" aria-hidden="true"><i id="progBar"></i></div></div>
+    <div class="two" id="packs"></div>
+  </div></div>
+</div>
+</main>
+
+<footer><div class="wrap"><p data-k="foot1"></p><p data-k="foot2"></p></div></footer>
+<nav class="dock" id="navBot" aria-label="Main"></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var L="en";
+try{var sv=localStorage.getItem("saheli-lang");L=sv||((navigator.language||"").slice(0,2)==="hi"?"hi":"en")}catch(e){}
+var t=function(a){return a[L==="en"?0:1]};
+
+var UI={
+ heroEy:["Women's safety guide","महिला सुरक्षा गाइड"],
+ heroH:["You are not alone.","आप अकेली नहीं हैं।"],
+ heroP:["Who to call, what your rights are, how to stay safe and where to find help. Simple, and in your language.","किसे फोन करें, आपके अधिकार क्या हैं, कैसे सुरक्षित रहें और मदद कहाँ मिलेगी। आसान भाषा में।"],
+ sosQ:["In danger right now?","अभी खतरे में हैं?"],
+ sosP:["One number for police, fire and medical help.","पुलिस, फायर और मेडिकल मदद के लिए एक ही नंबर।"],
+ call:["Call 112","112 पर कॉल करें"],
+ explore:["Explore","आगे देखें"],
+ helpH:["Who to call","किसे फोन करें"],
+ helpP:["Save these in your phone. Calling is always fine, even if you are not sure it is serious.","इन्हें अपने फोन में सेव करें। फोन करना हमेशा ठीक है, भले ही आपको पक्का न पता हो कि मामला कितना गंभीर है।"],
+ helpNote:["Numbers are from the National Commission for Women's helpline list. Check them before you rely on them.","नंबर राष्ट्रीय महिला आयोग की हेल्पलाइन सूची से लिए गए हैं। भरोसा करने से पहले उन्हें जाँच लें।"],
+ eRights:["Know the law","कानून जानें"],
+ rightsH:["Your rights","आपके अधिकार"],
+ rightsP:["Tap a card to read it. This is general information, not legal advice.","पढ़ने के लिए कार्ड पर टैप करें। यह सामान्य जानकारी है, कानूनी सलाह नहीं।"],
+ eSafe:["Stay safe","सुरक्षित रहें"],
+ safeH:["If you feel unsafe","अगर आप असुरक्षित महसूस करें"],
+ safeP:["Simple steps for before, during and after. Getting away safely is always the goal.","पहले, दौरान और बाद के आसान कदम। सुरक्षित निकल जाना ही असली मकसद है।"],
+ eNear:["Nearby help","आस-पास मदद"],
+ nearH:["Find help near you","अपने पास मदद खोजें"],
+ nearP:["Each button opens Google Maps with your phone's location. This page never sees where you are.","हर बटन आपके फोन की लोकेशन के साथ Google Maps खोलता है। यह पेज आपकी लोकेशन नहीं देखता।"],
+ nearTip:["Cannot reach any of these? Walk into the nearest lit shop, hotel, petrol pump or hospital and ask them to call 112.","इनमें से कोई पास न हो? सबसे नज़दीकी रोशनी वाली दुकान, होटल, पेट्रोल पंप या अस्पताल में जाएँ और उनसे 112 पर फोन करने को कहें।"],
+ eCarry:["Be prepared","तैयार रहें"],
+ carryH:["What to carry","क्या साथ रखें"],
+ carryP:["Tap to tick off what you have packed. Your ticks stay on this device only.","जो रख लिया उस पर टैप करके निशान लगाएँ। निशान सिर्फ़ आपके इस डिवाइस में रहते हैं।"],
+ foot1:["Saheli is an information page. It is not an official or emergency service. If you are in danger, call 112.","सहेली एक जानकारी देने वाला पेज है। यह कोई सरकारी या आपातकालीन सेवा नहीं है। खतरे में हों तो 112 पर फोन करें।"],
+ foot2:["Nothing you do here is collected. Only your language and checklist are saved, on your own device.","यहाँ आप जो भी करती हैं वह इकट्ठा नहीं किया जाता। सिर्फ़ आपकी भाषा और चेकलिस्ट आपके अपने डिवाइस में सेव होती है।"],
+ copy:["Copy number","नंबर कॉपी करें"],copied:["Copied","कॉपी हो गया"],callN:["Call","कॉल करें"],
+ packed:["packed","रखा"],of:["of","में से"],
+ listen:["Listen","सुनें"],listenAll:["Listen to this page","पूरा पेज सुनें"],
+ noVoice:["Voice is not supported on this device.","इस डिवाइस पर आवाज़ सुनने की सुविधा नहीं है।"],
+ noHi:["Hindi voice is not installed on this device. Add it in your phone's text-to-speech settings.","इस डिवाइस में हिंदी आवाज़ इंस्टॉल नहीं है। फोन की टेक्स्ट-टू-स्पीच सेटिंग में इसे जोड़ें।"]
+};
+
+var ICON={
+ home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ rights:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/>',
+ safe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ nearby:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ carry:'<path d="M6 8h12l1 12H5z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+ go:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+function ic(k){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>'}
+var NAV=[["home",["Home","होम"],"c-rose"],["rights",["Rights","अधिकार"],"c-violet"],["safe",["Safety","सुरक्षा"],"c-teal"],["nearby",["Nearby","पास में"],"c-orange"],["carry",["Carry","सामान"],"c-blue"]];
+var TILES=[
+ ["rights",["Your rights","आपके अधिकार"],["Know what the law gives you","जानें कानून आपको क्या देता है"],"c-violet"],
+ ["safe",["Stay safe","सुरक्षित रहें"],["Steps for before, during and after","पहले, दौरान और बाद के कदम"],"c-teal"],
+ ["nearby",["Nearby help","आस-पास मदद"],["Police, hospital and safe places on the map","नक्शे पर पुलिस, अस्पताल और सुरक्षित जगहें"],"c-orange"],
+ ["carry",["What to carry","क्या साथ रखें"],["A simple checklist to pack","रखने के लिए आसान चेकलिस्ट"],"c-blue"]
+];
+
+var HELP=[
+ {n:"181",c:"c-rose",name:["Women Helpline","महिला हेल्पलाइन"],d:["Support and information for women, 24 hours.","महिलाओं के लिए सहायता और जानकारी, 24 घंटे।"]},
+ {n:"14490",c:"c-violet",name:["NCW 24×7 Women Helpline","राष्ट्रीय महिला आयोग 24×7 हेल्पलाइन"],d:["National Commission for Women's round-the-clock line.","राष्ट्रीय महिला आयोग की चौबीसों घंटे चलने वाली लाइन।"]},
+ {n:"1930",c:"c-teal",name:["Cyber Crime Helpline","साइबर क्राइम हेल्पलाइन"],d:["For online fraud and cyber crime. You can also report at cybercrime.gov.in.","ऑनलाइन धोखाधड़ी और साइबर अपराध के लिए। cybercrime.gov.in पर भी शिकायत कर सकती हैं।"]},
+ {n:"1098",c:"c-blue",name:["Childline","चाइल्डलाइन"],d:["Free, 24-hour help for any child in need.","ज़रूरतमंद बच्चों के लिए मुफ़्त, 24 घंटे की मदद।"]}
+];
+
+var RIGHTS=[
+ [["Zero FIR","ज़ीरो FIR"],["You can file an FIR at any police station, even if the incident happened somewhere else. The case is transferred to the right station later.","आप किसी भी थाने में FIR दर्ज करा सकती हैं, चाहे घटना कहीं और हुई हो। मामला बाद में सही थाने को भेज दिया जाता है।"]],
+ [["Police cannot refuse your complaint","पुलिस आपकी शिकायत से मना नहीं कर सकती"],["For a serious (cognizable) offence the police must register your FIR. If they refuse, send your complaint in writing to the Superintendent of Police, or approach a Magistrate.","गंभीर (संज्ञेय) अपराध में पुलिस को FIR दर्ज करनी ही होती है। मना करें तो अपनी लिखित शिकायत पुलिस अधीक्षक (SP) को भेजें, या मजिस्ट्रेट के पास जाएँ।"]],
+ [["Privacy and a woman officer","गोपनीयता और महिला अधिकारी"],["In cases of sexual violence your identity must not be made public, and your statement is recorded by a woman police officer.","यौन हिंसा के मामलों में आपकी पहचान उजागर नहीं की जा सकती, और आपका बयान महिला पुलिस अधिकारी दर्ज करती है।"]],
+ [["Questioning and arrest","पूछताछ और गिरफ़्तारी"],["Women witnesses generally cannot be forced to come to the police station and can be questioned at home. A woman should be searched only by a woman officer, and is not normally arrested between sunset and sunrise.","महिला गवाह को आमतौर पर थाने आने के लिए मजबूर नहीं किया जा सकता; पूछताछ घर पर हो सकती है। महिला की तलाशी सिर्फ़ महिला अधिकारी ले सकती है, और सूर्यास्त से सूर्योदय के बीच सामान्यतः गिरफ़्तारी नहीं की जाती।"]],
+ [["Free legal aid","मुफ़्त कानूनी सहायता"],["Women are entitled to free legal services through the District Legal Services Authority. Ask at your district court.","महिलाएँ ज़िला विधिक सेवा प्राधिकरण से मुफ़्त कानूनी सहायता पाने की हकदार हैं। अपने ज़िला न्यायालय में पूछें।"]],
+ [["A safe workplace","सुरक्षित कार्यस्थल"],["Under the POSH Act, a workplace with 10 or more employees must have an Internal Committee for sexual harassment complaints. A written complaint is usually made within 3 months of the incident.","POSH कानून के तहत 10 या अधिक कर्मचारियों वाले कार्यस्थल में यौन उत्पीड़न की शिकायतों के लिए आंतरिक समिति (Internal Committee) होना ज़रूरी है। लिखित शिकायत आमतौर पर घटना के 3 महीने के भीतर की जाती है।"]],
+ [["Protection at home","घर में सुरक्षा"],["The Domestic Violence Act gives you the right to protection orders, to stay in your shared home, and to financial relief. Call 181 for help.","घरेलू हिंसा कानून आपको सुरक्षा आदेश, साझा घर में रहने और आर्थिक राहत का अधिकार देता है। मदद के लिए 181 पर फोन करें।"]],
+ [["Free medical care","मुफ़्त इलाज"],["Hospitals, public or private, must give free first aid and treatment to survivors of sexual violence and acid attacks.","सरकारी हों या निजी, अस्पतालों को यौन हिंसा और एसिड हमले की पीड़िताओं को मुफ़्त प्राथमिक उपचार और इलाज देना होता है।"]]
+];
+var RIGHTS_NOTE=["For your own case, talk to a lawyer or call 181.","अपने मामले के लिए किसी वकील से बात करें या 181 पर फोन करें।"];
+var RC=["c-rose","c-violet","c-teal","c-orange","c-blue"];
+
+var TABS=[
+ {c:"c-teal",k:["Stay alert","सतर्क रहें"],steps:[
+  ["Share your live location with someone you trust when you travel alone.","अकेले सफर में अपनी लाइव लोकेशन किसी भरोसेमंद व्यक्ति से शेयर करें।"],
+  ["Keep your phone charged. Save emergency numbers and also write them on paper.","फोन चार्ज रखें। आपातकालीन नंबर सेव करें और कागज़ पर भी लिखकर रखें।"],
+  ["Prefer well-lit, busy routes. Notice exits and open shops as you walk.","रोशनी वाले, भीड़-भाड़ वाले रास्ते चुनें। चलते समय निकास और खुली दुकानों पर नज़र रखें।"],
+  ["Keep one ear free. Loud earphones hide footsteps and voices.","एक कान खुला रखें। तेज़ इयरफोन से कदमों की आहट और आवाज़ें सुनाई नहीं देतीं।"],
+  ["Send the cab or auto number and driver name to someone before you get in.","कैब या ऑटो में बैठने से पहले उसका नंबर और ड्राइवर का नाम किसी को भेज दें।"],
+  ["Trust your instincts. If a place or person feels wrong, leave. You do not owe anyone politeness.","अपने मन की आवाज़ पर भरोसा करें। कोई जगह या व्यक्ति ठीक न लगे तो वहाँ से हट जाएँ। शिष्टाचार निभाना आपकी ज़िम्मेदारी नहीं है।"]
+ ],call:null},
+ {c:"c-rose",k:["If confronted","खतरा सामने हो"],steps:[
+  ["Stay calm and make distance. Breathe out slowly. Keep your hands up and open, between you and them.","शांत रहें और दूरी बनाएँ। धीरे से साँस छोड़ें। हाथ खुले रखकर अपने और उसके बीच आगे रखें।"],
+  ["Say it loud and clear: “Stop. Leave me alone.” A firm voice ends many situations right there.","ज़ोर से और साफ़ कहें: “रुको। मुझे अकेला छोड़ दो।” दृढ़ आवाज़ कई बार स्थिति वहीं खत्म कर देती है।"],
+  ["Draw attention. Shout, point at a person, say “Call the police!” Do not stay quiet to be polite.","ध्यान खींचें। चिल्लाएँ, किसी की ओर इशारा करके कहें “पुलिस को बुलाओ!” शिष्टाचार के लिए चुप न रहें।"],
+  ["Escape first. Run toward people, a lit shop, a guard or a petrol pump. Leave your bag if you must. Things can be replaced.","पहले भागें। भीड़, रोशनी वाली दुकान, गार्ड या पेट्रोल पंप की ओर जाएँ। ज़रूरत हो तो बैग छोड़ दें। सामान दोबारा आ सकता है।"],
+  ["Call 112 as soon as you can.","जैसे ही हो सके 112 पर फोन करें।"],
+  ["Last resort, only if you are held and cannot get away: strike the weak spots (eyes, nose, throat, knees, below the waist) with full force, then run. The goal is to get free, not to win.","अंतिम उपाय, सिर्फ़ तब जब आपको पकड़ लिया गया हो और आप निकल न सकें: कमज़ोर जगहों (आँखें, नाक, गला, घुटने, कमर के नीचे) पर पूरी ताकत से वार करें और फिर भागें। मकसद छूट जाना है, जीतना नहीं।"]
+ ],call:["A short self-defence class with a trained instructor will help you far more than reading. Ask at a local gym, college or police women's cell.","किसी प्रशिक्षित प्रशिक्षक की छोटी सेल्फ-डिफेंस क्लास पढ़ने से कहीं ज़्यादा काम आएगी। अपने इलाके के जिम, कॉलेज या पुलिस की महिला शाखा से पूछें।"]},
+ {c:"c-blue",k:["Afterwards","उसके बाद"],steps:[
+  ["Get to a safe place, or to people you trust.","किसी सुरक्षित जगह या भरोसेमंद लोगों के पास पहुँचें।"],
+  ["Call 112, or 181 for support. You can report even if you are unsure what to call what happened.","112 पर, या सहायता के लिए 181 पर फोन करें। आप शिकायत कर सकती हैं, भले ही समझ न आए कि जो हुआ उसे क्या कहें।"],
+  ["Keep evidence. If you were assaulted, do not wash or change clothes. Save messages, photos, call logs and screenshots.","सबूत संभालकर रखें। हमला हुआ हो तो नहाएँ नहीं और कपड़े न बदलें। मैसेज, फोटो, कॉल लॉग और स्क्रीनशॉट सुरक्षित रखें।"],
+  ["Get medical care. Hospitals must treat survivors of sexual violence and acid attacks for free.","इलाज करवाएँ। यौन हिंसा और एसिड हमले की पीड़िताओं का इलाज अस्पतालों को मुफ़्त करना होता है।"],
+  ["File an FIR at any police station (Zero FIR). For online abuse, report at cybercrime.gov.in.","किसी भी थाने में FIR दर्ज कराएँ (ज़ीरो FIR)। ऑनलाइन उत्पीड़न की शिकायत cybercrime.gov.in पर करें।"],
+  ["Tell someone you trust. What happened is not your fault.","किसी भरोसेमंद को बताएँ। जो हुआ उसमें आपकी कोई गलती नहीं है।"]
+ ],call:null}
+];
+
+function mq(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+var NEAR=[
+ [["Police station","पुलिस थाना"],"police station near me","c-rose"],
+ [["Women's police station or help desk","महिला थाना या हेल्प डेस्क"],"women police station near me","c-violet"],
+ [["Hospital","अस्पताल"],"hospital near me","c-teal"],
+ [["One Stop Centre (Sakhi)","वन स्टॉप सेंटर (सखी)"],"One Stop Centre women near me","c-blue"],
+ [["24-hour pharmacy","24 घंटे खुली दवा की दुकान"],"24 hour pharmacy near me","c-orange"],
+ [["Petrol pump (open late)","पेट्रोल पंप (देर तक खुला)"],"petrol pump near me","c-yellow"]
+];
+
+var PACK=[
+ {c:"c-blue",g:["Every day","रोज़ के लिए"],items:[
+  {id:"p1",n:["Charged phone","चार्ज किया हुआ फोन"]},
+  {id:"p2",n:["Power bank","पावर बैंक"]},
+  {id:"p3",n:["Emergency numbers on paper","कागज़ पर लिखे आपातकालीन नंबर"],h:["Useful if your phone dies or is taken.","फोन बंद हो जाए या छिन जाए तो काम आता है।"]},
+  {id:"p4",n:["ID card","पहचान पत्र"]},
+  {id:"p5",n:["Small cash and change","थोड़े नकद पैसे और खुल्ले"]},
+  {id:"p6",n:["Whistle or personal safety alarm","सीटी या पर्सनल सेफ्टी अलार्म"],h:["A loud sound draws people fast.","तेज़ आवाज़ से लोग जल्दी ध्यान देते हैं।"]},
+  {id:"p7",n:["Torch (your phone light works)","टॉर्च (फोन की लाइट भी चलेगी)"]},
+  {id:"p8",n:["Crossbody bag, hands free","क्रॉसबॉडी बैग, ताकि हाथ खाली रहें"]}
+ ]},
+ {c:"c-violet",g:["Late or long trips","देर रात या लंबे सफर के लिए"],items:[
+  {id:"q1",n:["Trip details shared with someone","सफर की जानकारी किसी को भेजी"]},
+  {id:"q2",n:["Comfortable shoes you can run in","आरामदायक जूते जिनमें भाग सकें"]},
+  {id:"q3",n:["Water bottle","पानी की बोतल"]},
+  {id:"q4",n:["Spare charging cable","अतिरिक्त चार्जिंग केबल"]},
+  {id:"q5",n:["Pepper spray, only if you know the local rules and how to use it","पेपर स्प्रे, सिर्फ़ तब जब आपको स्थानीय नियम पता हों और चलाना आता हो"],h:["Optional. Check what is allowed where you live.","वैकल्पिक। अपने इलाके के नियम जाँच लें।"]}
+ ]}
+];
+
+var SCREENS=["home","rights","safe","nearby","carry"],cur="home",tab=0,openIdx={},ticks={};
+try{ticks=JSON.parse(localStorage.getItem("saheli-pack")||"{}")}catch(e){ticks={}}
+
+function copyNum(btn){
+  var n=btn.dataset.copy,el=document.getElementById(btn.dataset.target);
+  var done=function(){btn.textContent=t(UI.copied);setTimeout(function(){btn.textContent=t(UI.copy)},1400)};
+  var fb=function(){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}};
+  try{navigator.clipboard.writeText(n).then(done,fb)}catch(e){fb()}
+}
+
+function navHtml(){return NAV.map(function(n){return '<a class="'+n[2]+'" href="#'+n[0]+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+ic(n[0])+'<span>'+t(n[1])+'</span></a>'}).join("")}
+
+function render(){
+  stopSpeak();
+  document.documentElement.lang=L==="hi"?"hi":"en";
+  $("#bEn").setAttribute("aria-pressed",L==="en");$("#bHi").setAttribute("aria-pressed",L==="hi");
+  document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=t(UI[e.dataset.k])});
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.textContent=t(UI.copy)});
+  $("#navTop").innerHTML=navHtml();$("#navBot").innerHTML=navHtml();
+
+  $("#homeTiles").innerHTML=TILES.map(function(x){return '<div class="tile '+x[3]+' sayitem"><a class="tl" href="#'+x[0]+'"><h3>'+t(x[1])+'</h3><p>'+t(x[2])+'</p></a><span class="go">'+ic("go")+'</span></div>'}).join("");
+
+  $("#helplines").innerHTML=HELP.map(function(h,i){return '<div class="hl '+h.c+' sayitem"><h3>'+t(h.name)+'</h3><div class="n" id="hn'+i+'">'+h.n+'</div><p>'+t(h.d)+'</p><div class="row" data-sayhere><a class="btn sm" href="tel:'+h.n+'">'+t(UI.callN)+'</a><button type="button" class="btn sm alt" data-copy="'+h.n+'" data-target="hn'+i+'">'+t(UI.copy)+'</button></div></div>'}).join("");
+
+  $("#acc").innerHTML=RIGHTS.map(function(r,i){return '<details class="'+RC[i%RC.length]+' sayitem" data-i="'+i+'"'+(openIdx[i]?" open":"")+'><summary><span class="i">'+(i+1)+'</span>'+t(r[0])+'</summary><div class="b">'+t(r[1])+'</div></details>'}).join("")+'<p class="note sayitem">'+t(RIGHTS_NOTE)+'</p>';
+  document.querySelectorAll("#acc details").forEach(function(d){d.addEventListener("toggle",function(){openIdx[d.dataset.i]=d.open})});
+
+  var cu=TABS[tab];
+  $("#tabs").innerHTML=TABS.map(function(x,i){return '<button type="button" class="'+x.c+'" data-tab="'+i+'" aria-pressed="'+(i===tab)+'">'+t(x.k)+'</button>'}).join("");
+  $("#steps").className="steps "+cu.c;
+  $("#steps").innerHTML=cu.steps.map(function(s,i){return '<li class="sayitem'+(tab===1&&i===5?' last':'')+'">'+t(s)+'</li>'}).join("");
+  $("#callout").hidden=!cu.call;if(cu.call)$("#callout").textContent=t(cu.call);
+
+  $("#tiles").innerHTML=NEAR.map(function(n){return '<div class="ntile '+n[2]+' sayitem"><a class="nl" href="'+mq(n[1])+'" target="_blank" rel="noopener"><span>'+t(n[0])+'</span><span class="go">'+ic("go")+'</span></a></div>'}).join("");
+
+  $("#packs").innerHTML=PACK.map(function(g){return '<div class="'+g.c+'"><h3>'+t(g.g)+'</h3><div class="pack">'+g.items.map(function(it){return '<label class="sayitem"><input type="checkbox" data-id="'+it.id+'"'+(ticks[it.id]?" checked":"")+'><span>'+t(it.n)+(it.h?'<small>'+t(it.h)+'</small>':'')+'</span></label>'}).join("")+'</div></div>'}).join("");
+  prog();
+  decorate();
+}
+function prog(){
+  var total=0,got=0;PACK.forEach(function(g){g.items.forEach(function(it){total++;if(ticks[it.id])got++})});
+  $("#progTxt").textContent=got+" "+t(UI.of)+" "+total+" "+t(UI.packed);
+  $("#progBar").style.width=(got/total*100)+"%";
+}
+/* ---- listen (device text-to-speech) ---- */
+var speakTok=0,toastT=null;
+var SPK='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+function toast(m){var el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},4500)}
+function textOf(el){var c=el.cloneNode(true);c.querySelectorAll(".say,.sayall,.go,svg,.row,.eb,.i,input").forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g," ").trim()}
+function norm(s){
+  s=s.replace(/cybercrime\.gov\.in/g,"cybercrime dot gov dot in").replace(/×/g,L==="hi"?" गुणा ":" by ");
+  if(L==="hi"){s=s.replace(/\bFIR\b/g,"एफ आई आर").replace(/\bSP\b/g,"एस पी").replace(/\bPOSH\b/g,"पॉश").replace(/\bNCW\b/g,"एन सी डब्ल्यू").replace(/\bID\b/g,"आई डी")}
+  else{s=s.replace(/\bFIR\b/g,"F I R").replace(/\bSP\b/g,"S P").replace(/\bPOSH\b/g,"posh").replace(/\bNCW\b/g,"N C W").replace(/\bID\b/g,"I D")}
+  return s.replace(/\d{3,}/g,function(m){return m.split("").join(" ")});
+}
+function stopSpeak(){
+  speakTok++;
+  try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
+  document.querySelectorAll(".say.playing,.sayall.playing").forEach(function(b){b.classList.remove("playing");b.setAttribute("aria-pressed","false")});
+  document.querySelectorAll(".speaking").forEach(function(x){x.classList.remove("speaking")});
+}
+function pickVoice(lang){
+  var vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+  var l=lang.toLowerCase(),p=l.slice(0,2),v=null,i;
+  for(i=0;i<vs.length;i++){if(vs[i].lang.replace("_","-").toLowerCase()===l){v=vs[i];break}}
+  if(!v){for(i=0;i<vs.length;i++){if(vs[i].lang.toLowerCase().indexOf(p)===0){v=vs[i];break}}}
+  return {v:v,n:vs.length};
+}
+function speakItems(items,btn){
+  if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){toast(t(UI.noVoice));return}
+  var was=btn.classList.contains("playing");stopSpeak();if(was)return;
+  var my=speakTok,lang=L==="hi"?"hi-IN":"en-IN",pv=pickVoice(lang);
+  if(L==="hi"&&!pv.v&&pv.n)toast(t(UI.noHi));
+  var q=[];
+  items.forEach(function(el){var tx=textOf(el);if(!tx)return;(norm(tx).match(/[^.।!?]+[.।!?]*/g)||[]).forEach(function(c){if(c.trim())q.push({s:c.trim(),el:el})})});
+  if(!q.length)return;
+  btn.classList.add("playing");btn.setAttribute("aria-pressed","true");
+  var i=0,last=null,many=items.length>1;
+  function next(){
+    if(my!==speakTok)return;
+    if(last)last.classList.remove("speaking");
+    if(i>=q.length){stopSpeak();return}
+    var c=q[i++];last=c.el;c.el.classList.add("speaking");
+    if(many){try{c.el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
+    var u=new SpeechSynthesisUtterance(c.s);u.lang=lang;if(pv.v)u.voice=pv.v;u.rate=.9;
+    u.onend=next;u.onerror=function(){if(my===speakTok)stopSpeak()};
+    speechSynthesis.speak(u);
+  }
+  next();
+}
+function onSay(b){
+  var items=b.classList.contains("sayall")?[].slice.call(b.closest(".screen").querySelectorAll(".sayitem")):[b.closest(".sayitem")];
+  speakItems(items,b);
+}
+function decorate(){
+  document.querySelectorAll(".sayitem:not(.nobtn)").forEach(function(el){
+    var host=el.tagName==="DETAILS"?el.querySelector("summary"):(el.querySelector("[data-sayhere]")||el);
+    if(!host.querySelector(".say"))host.insertAdjacentHTML("beforeend",'<button type="button" class="say" aria-pressed="false" aria-label="'+t(UI.listen)+'" title="'+t(UI.listen)+'">'+SPK+'</button>');
+  });
+  document.querySelectorAll(".banner").forEach(function(bn){
+    var host=bn.querySelector(".nobtn"),b=bn.querySelector(".sayall");
+    if(!b){host.insertAdjacentHTML("beforeend",'<button type="button" class="sayall" aria-pressed="false">'+SPK+'<span></span></button>');b=bn.querySelector(".sayall")}
+    b.querySelector("span").textContent=t(UI.listenAll);
+  });
+}
+try{speechSynthesis.getVoices()}catch(e){}
+
+function route(){
+  var h=(location.hash||"").slice(1);if(SCREENS.indexOf(h)<0)h="home";
+  var changed=h!==cur;if(changed)stopSpeak();cur=h;
+  SCREENS.forEach(function(s){$("#v-"+s).hidden=(s!==cur)});
+  ["#navTop","#navBot"].forEach(function(id){document.querySelectorAll(id+" a").forEach(function(a){if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})});
+  if(changed)window.scrollTo(0,0);
+}
+
+document.addEventListener("click",function(e){
+  var sb=e.target.closest(".say,.sayall");if(sb){e.preventDefault();e.stopPropagation();onSay(sb);return}
+  var c=e.target.closest("[data-copy]");if(c){copyNum(c);return}
+  var tb=e.target.closest("[data-tab]");if(tb){tab=+tb.dataset.tab;render()}
+});
+document.addEventListener("change",function(e){
+  var id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+  ticks[id]=e.target.checked;try{localStorage.setItem("saheli-pack",JSON.stringify(ticks))}catch(x){}prog();
+});
+function setLang(l){L=l;try{localStorage.setItem("saheli-lang",l)}catch(e){}render()}
+$("#bEn").addEventListener("click",function(){setLang("en")});
+$("#bHi").addEventListener("click",function(){setLang("hi")});
+window.addEventListener("hashchange",route);
+render();route();
+</script>
+</body>
+</html>
